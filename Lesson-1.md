@@ -26,7 +26,9 @@ The next step is to learn to redraw the console window using some Windows magic
 	#include <conio.h>
 	#include <windows.h>
 
-	void home()
+	// the Home() function moves the cursor to top left of console
+
+	void Home()
 	{
 		COORD pos = {0,0};
 		HANDLE output = GetStdHandle(STD_OUTPUT_HANDLE);
@@ -35,20 +37,24 @@ The next step is to learn to redraw the console window using some Windows magic
 
 	int main()
 	{
-		int frame=0;	
+		int frame=0;
+		int key=0;			
 		while (true)
 		{
-			int key=0;			
 			if(_kbhit())
 			{
 				key=_getch();
 			}
-			if(key==1) break;
-			home();
-			printf("hello, frame=%d key=%d\n",frame,key);
-			printf("bye");
+
+			if (key==27) break;
+
+			Home();
+
+			printf("hello, frame=%d key=%d  \n",frame,key);
+			printf("press escape to end");
+		
 			frame++;
 		}
+
 		return 0;
 	}
-
