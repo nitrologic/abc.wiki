@@ -35,30 +35,20 @@ The next step is to learn to redraw the console window using some Windows magic
 
 	int main()
 	{
-		int frame=0;
-
-		char framebuffer[40][40]={0};
-	
+		int frame=0;	
 		while (true)
 		{
-			int key=0;
-			
+			int key=0;			
 			if(_kbhit())
 			{
 				key=_getch();
 			}
-
 			if(key==1) break;
-
 			home();
-
 			printf("hello, frame=%d key=%d\n",frame,key);
 			printf("bye");
-	
-	
 			frame++;
 		}
-
 		return 0;
 	}
 
