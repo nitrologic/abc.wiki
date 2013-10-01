@@ -1,4 +1,6 @@
-Our first program is simple test to make sure we can build and run C programs.
+In Visual Studio C++ Express create a New Project and select Win32 Console Application, give it a name such as lesson 1, and under Application Settings unselect precompiled header.
+
+Our first program is simple test to make sure we can build and run C programs. 
 
 	#include <stdio.h>
 	
