@@ -1,8 +1,8 @@
 In this second lesson we create a simple graphics object that has three methods that we can use to animate an ascii console.
 
-Clear()
-Text(int x,int y,char *text)
-Show()
+* Clear()
+* Text(int x,int y,char *text)
+* Show()
 
 	#include <stdio.h>
 	#include <conio.h>
