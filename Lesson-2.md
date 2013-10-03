@@ -12,8 +12,6 @@ In the first step we draw a scrolling image using the Sin function.
 
 	#include <windows.h>
 
-	// the Home() function moves the cursor to top left of console
-
 	struct AsciiDisplay
 	{
 		int _width;
