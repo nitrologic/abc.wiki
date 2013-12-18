@@ -1,0 +1,184 @@
+In this lesson we use ncurses so our code can run on all sorts of computers.
+
+<code>
+#include <stdio.h>
+
+#ifdef WIN32
+
+#include <conio.h>
+#include <windows.h>
+
+int getChar()
+{
+    if(_kbhit())
+    {
+        key=_getch();
+    }
+    
+}
+
+void copyScreen(char*buffer,int span,int width,int height)
+{
+    static COORD HomeCoord = {0,0};
+    HANDLE StdOut = GetStdHandle(STD_OUTPUT_HANDLE);
+    SetConsoleCursorPosition(StdOut,HomeCoord);
+    for(int i=0;i<height;i++)
+    {
+        printf("%s\r\n",buffer+i*span);
+    }
+}
+
+#else
+
+#include <curses.h>
+
+int getChar()//http://stackoverflow.com/questions/2984307/c-key-pressed-in-linux-console
+{
+    return getch();
+}
+
+void initScreen()
+{
+    initscr();
+    raw();
+//    keypad(stdscr, TRUE);
+    noecho();
+    timeout(0);
+}
+
+void endScreen()
+{
+    endwin();
+}
+
+void copyScreen(char*buffer,int span,int width,int height)
+{
+    for(int i=0;i<height;i++)
+    {
+        move(i,0);
+        for(int x=0;x<width;x++)
+        {
+            int ch=buffer[i*span+x];
+            if(ch==0)ch=20;
+            addch(ch);
+        }
+    }
+    refresh();
+}
+
+
+#endif
+
+#include <memory.h>
+#include <unistd.h>
+#include "math.h"
+
+struct AsciiDisplay
+{
+    int _width;
+    int _height;
+    int _span;
+    char *_buffer;
+    
+    AsciiDisplay(int w,int h):_width(w),_height(h)
+    {
+        initScreen();
+        _span=_width+1;
+        _buffer=(char*)new char(_span*_height);
+        Clear();
+    }
+    
+    ~AsciiDisplay()
+    {
+        endScreen();
+    }
+
+    void Show()
+    {
+        copyScreen(_buffer,_span,_width,_height);
+        usleep(50000);
+    }
+    
+    void Clear()
+    {
+        for(int i=0;i<_height;i++)
+        {
+            memset(_buffer+i*_span,32,_width);
+            memset(_buffer+i*_span+_width,0,1);
+        }
+    }
+
+    void Text(int x,int y,const char *text)
+    {
+        if (y>=0 && y<_height)
+        {
+            while(*text)
+            {
+                char c=*text;
+                if(x>=0 && x<_width)
+                {
+                    _buffer[y*_span+x]=c;
+                }
+                text++;
+                x++;
+            }
+        }
+    }
+};
+
+int main()
+{
+    AsciiDisplay display(72,24);
+    
+    int frame=0;
+    int key=0;
+    
+    int px=10;
+    int py=10;
+
+    while (true)
+    {
+        key=getch();
+        
+        if (key==27) break;
+        
+        switch(key)
+        {
+            case 's':
+                py+=1;
+                break;
+            case 'w':
+                py-=1;
+                break;
+            case 'a':
+                px-=1;
+                break;
+            case 'd':
+                px+=1;
+                break;
+        }
+        
+        display.Clear();
+        
+        for(int x=0;x<80;x++)
+        {
+            int y=12+(int)(10*sinf((frame+x)*0.1));
+
+            display.Text(x,y,"*");
+        }
+
+        display.Text(px,py,"[=]");
+        
+        char buffer[256];
+        sprintf(buffer,"key=%d\n",key);
+        
+        display.Text(10,23,buffer);
+        
+        display.Show();
+        
+        frame++;
+    }
+    
+    return 0;
+}
+</code>
