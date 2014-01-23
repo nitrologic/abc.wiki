@@ -61,3 +61,6 @@ The next step is to learn to redraw the console window using some Windows magic
 		return 0;
 	}
 
+
+
+[Lesson 2](lesson-2)
