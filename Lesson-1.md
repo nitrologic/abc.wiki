@@ -2,6 +2,7 @@ In Visual Studio C++ Express create a New Project and select Win32 Console Appli
 
 Our first program is simple test to make sure we can build and run C programs. 
 
+```cpp
 	#include <stdio.h>
 	
 	int main()
@@ -12,6 +13,7 @@ Our first program is simple test to make sure we can build and run C programs.
 
 Our second program prints two lines of text and waits for user to press a key.
 
+```cpp
 	#include <stdio.h>
 
 	int main()
@@ -24,6 +26,7 @@ Our second program prints two lines of text and waits for user to press a key.
 
 The next step is to learn to redraw the console window using some Windows magic
 
+```cpp
 	#include <stdio.h>
 	#include <conio.h>
 	#include <windows.h>
