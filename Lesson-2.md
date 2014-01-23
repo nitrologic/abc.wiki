@@ -4,7 +4,7 @@ In this second lesson we create a simple graphics object that has three methods 
 * Text( int x, int y, char *text )
 * Show()
 
-In the first step we draw a scrolling image using the Sin function.
+In the first step we draw a scrolling image using the [sin](http://www.cplusplus.com/reference/cmath/sin) function.
 
 	#include <stdio.h>
 	#include <conio.h>
