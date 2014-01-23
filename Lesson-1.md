@@ -10,7 +10,7 @@ Our first program is simple test to make sure we can build and run C programs.
 		printf("Hello World!\n");
 		return 0;
 	}
-
+```
 Our second program prints two lines of text and waits for user to press a key.
 
 ```cpp
@@ -23,7 +23,7 @@ Our second program prints two lines of text and waits for user to press a key.
 		getchar();
 		return 0;
 	}
-
+```
 The next step is to learn to redraw the console window using some Windows magic
 
 ```cpp
@@ -63,7 +63,7 @@ The next step is to learn to redraw the console window using some Windows magic
 
 		return 0;
 	}
-
+```
 
 
 [Lesson 2](lesson-2)
