@@ -6,6 +6,7 @@ In this second lesson we create a simple graphics object that has three methods 
 
 In the first step we draw a scrolling image using the [sin](http://www.cplusplus.com/reference/cmath/sin) function.
 
+```cpp
 	#include <stdio.h>
 	#include <conio.h>
 	#include <math.h>
