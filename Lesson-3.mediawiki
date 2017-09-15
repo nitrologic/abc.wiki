@@ -1,4 +1,4 @@
-In this lesson we use ncurses so our code can run on all sorts of computers.
+In this lesson we add ncurses support so our code can run on platforms other than Microsoft Windows.
 
 ```cpp
 
