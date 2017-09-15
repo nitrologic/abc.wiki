@@ -1,5 +1,8 @@
 In this lesson we use ncurses so our code can run on all sorts of computers.
 
+```cpp
+
+
 #include <stdio.h>
 
 #ifdef WIN32
@@ -180,3 +183,5 @@ int main()
     
     return 0;
 }
+
+```
